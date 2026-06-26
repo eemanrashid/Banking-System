@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var emails = ["zara123@gmail.com" , "mimi456@gmail.com" , "saim789@gmail.com"];
+        var passwords = ["zara_123" , "mimi_456" , "saim_789"];
+        var balances = [30000 , 60000 , 20000];
+        while (true){
+            var mainpage = prompt("Select one option\n" +
+                "1. login\n" +
+                "2. singup\n" +
+                "3. Exit\n"
+            );
+            if(mainpage === "3"){
+                alert("PROGRAM ENDED..");
+                break;
+            }else if(mainpage === "2"){
+                var email;
+                while (true){
+                    email = prompt("Enter a valid email");
+                    if(email.includes("@") && email.includes(".")){
+                        break;
+                    }else{
+                        alert("Invalid Email")
+                    }
+                }
+                var password = prompt("Create a strong password:");
+                emails.push(email);
+                passwords.push(password);
+                balances.push(0);
+                alert("Account created successfully")
+            }else if(mainpage === "1"){
+                if(emails.length === 0){
+                    alert("First Create Account");
+                    continue;
+                }
+                var loginEmail = prompt("Enter your Email");
+                var loginPassword = prompt("Enter your Password");
+                var userIndex = -1;
+                for(var i = 0; i < emails.length; i++){
+                    if(emails[i] === loginEmail && passwords[i] === loginPassword){
+                        userIndex = i;
+                        break;
+                    }
+                }if(userIndex === -1){
+                    alert("Invalid Email or Password");
+                    continue;
+                }
+                alert("Login successfully");
+                while(true){
+                    var option = prompt("Which operation do you want to perform?\n" +
+                "Type 'b' = Check Balance\n" +
+                "Type 'd' = Deposit\n" +
+                "Type 'w' = Withdraw\n" +
+                "Type 't' = Transfer\n" +
+                "Type 'g' = Logout"
+            );
+            if(option === "b"){
+                alert("Balance:" + balances[userIndex]);
+            }else if(option === "d"){
+                var amount = Number(prompt("Deposit Amount:"));
+                balances[userIndex] += amount;
+                alert(
+                    "Deposit successful\nNew Balance:" + balances[userIndex]
+                );
+            }else if(option === "t"){
+                var receiverEmail = prompt("Enter receiver email:")
+                var receiverIndex = -1;
+                for(var i = 0; i < emails.length; i++){
+                    if(emails[i] === receiverEmail){
+                    receiverIndex = i;
+                    break;
+                }
+                }if(receiverIndex === -1){
+                    alert("Receiver account not found");
+                    continue;
+                }if(receiverIndex === userIndex){
+                    alert("cannot transfer to your own account");
+                    continue;
+                }
+                var amount = Number(prompt("Enter transfer amount:"));
+                if(amount <= 0){
+                    alert("Invalid amount");
+                    continue;
+                }if(amount > balances[userIndex]){
+                    alert("Insufficient Balance");
+                    continue;
+                }
+                balances[userIndex] -= amount;
+                balances[receiverIndex] += amount;   
+                alert(
+                    "Transfer Successful\n" +
+                    "Transferred: " + amount + "\n" +
+                    "New Balance: " + balances[userIndex]
+                    );
+                }else if(option === "w"){
+                var amount = Number(prompt("Withdraw Amount:"));
+                if(amount <= balances[userIndex]){
+                    balances[userIndex] -= amount;
+                    alert(
+                        "Withdraw successful\nNew Balance:" + balances[userIndex]
+                    );
+                }else{
+                    alert("Insufficient Balance");
+                }
+            }else if(option === "g"){
+                break;
+            }else{
+                alert("Invalid Option")
+            }
+                }
+            }else{
+                alert("Invalid Choice")
+            }
+        }
+    </script>
+</body>
+</html>
